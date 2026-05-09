@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxBlack: #0a0a0a;
+  --color-luxDark: #1a1a1a;
+  --color-luxGold: #D4AF37;
+  --color-luxGoldDim: #B8860B;
+  --color-luxWhite: #f8f8f8;
+  
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+@layer base {
+  html, body {
+    @apply bg-luxBlack text-luxWhite font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+  
+  a {
+    @apply no-underline text-inherit;
+  }
+}
+
+/* Lenis smooth scrolling specific styles */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
